@@ -231,3 +231,223 @@ if (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0):
     print("True")
 else:
     print("False")
+
+
+
+#CONDITIONAL STATEMENTS
+#=====IF ELSE AND ELIF ------
+##to check whether adult or not
+# IF ELIF ELSE LADDER
+a = int(input("enter age : "))
+
+if(a>=18):
+    print("Adult")
+
+elif(a<=0):
+    print("invalid age")
+
+else:
+    print("teenager")  
+
+print("end of program")
+
+
+
+#MULTIPLE IF STATEMENTS
+a = int(input("enter age : "))
+
+if(a%2==0):
+    print("a is even")
+
+
+if(a>=18):
+    print("Adult")
+
+elif(a<=0):
+    print("invalid age")
+
+else:
+    print("teenager")  
+
+print("end of program")
+
+
+
+#-------------FUNCTIONS----------------
+# def func1(): #FUNCTION DEFINATION
+#     print("hello")
+# func1()  #FUNCTION CALL
+# func1()    
+
+#FIND THE AVERAGE OF 3 NUMBERS USING FUNCTIONS
+
+#FUNCTION DEFINATION
+def avg():
+    a = int(input("enter a number =  "))
+    b = int(input("enter a number =  "))
+    c = int(input("enter a number =  "))
+
+    average = (a+b+c)/3
+    print(average)
+avg()
+
+#WAP TO GREET A USER WITH GOOD DAY USING FUNCTIONS
+def goodDay():
+    print("GOOD DAY")
+goodDay()    
+
+ 
+
+#FUNCTION WITH ARGUMENTS
+def goodDAY(name, ending):
+    print("GOOD DAY, " + name)
+    print(ending)
+
+goodDAY("manya", "Thankyou")
+goodDAY("manyaa", "thanks") 
+
+# #FUNCTION WITH ARGUMENT(RETURN VALUE)
+def greet(name):
+    gr = "hello" +name
+    return gr
+a = greet("manya")
+print(a)
+
+#DEAFULT PARAMETER VALUE
+def greet(name = "stranger"):
+    print("hello" +name)
+greet()
+greet("manya")
+
+
+#----------RECURSION-----------
+
+#factorial using recursion
+def factorial(n):
+    if(n==1 or n==0):
+        return 1
+    return n*factorial(n-1)
+
+n = int(input("enter a number =  "))
+print(factorial(n))
+
+
+#----------------------FUCNTIONS AND RECURSIONS PROBLEMS-------------------
+
+# #1>>>>>WAP USING FUNCTIONS TO FIND GREATEST OF THREE NUMBERS.
+def greatest(a,b,c):
+    if(a>b and a>c):
+        return a
+    elif(b>a and b>c):
+        return b
+    elif(c>b and c>a):
+        return c
+
+a = int(input("enter a: "))
+b = int(input("enter b: "))
+c = int(input("enter c: "))
+
+print(greatest(a,b,c))
+
+#2>>>>>WAP USING FUNCTION TO CONVERT CELSIUS TO FAHRENHEIT
+def convert(celsius):
+    return (celsius*9/5)+32
+
+celsius = int(input("enter value =  "))
+print("fahrenheit is ",convert(celsius))
+
+
+#3>>>HOW DO YOU PRREVENT A PYTHON PRINT() FUNCTION TO PRINT A NEW LINE AT THE END.
+print("a")
+print("b", end="")   #end prevents a new line
+print("c", end="")
+
+#4>>>WRITE A RECURSIVE FUNCTION TO CALCULATE THE SUM OF FIRST n NATURAL NUMBERS
+def sum(n):
+    if(n==1):
+        return 1
+    return sum(n-1)+n
+print(sum(4))
+
+#5>>>> WRITE A PYTHON FUCNTION TO PRINT FIRST n LINES OF THE PATTERN
+# ***
+# **
+# *
+def pattern(n):
+    if(n==0):
+        return
+    print("*"*n)
+    pattern(n-1)
+pattern(3)
+
+#6>>>>>> WRITE a PYTHON FUNCTION WHICH CONVERTS INCHES TO CMS.
+def inc_cm(inches):
+    return inches*2.54
+inches = int(input("enter the value in inches =  "))
+print(inc_cm(inches))
+
+
+#7>>>>>>> WRITE A PYTHON FUNCTION TO REMOVE A GIVEN WORD FROM A LIST And STRIP IT AT THE SAME TIME.
+def rem(l, word):
+    n=[]
+    for item in l:
+        if not(item == word):
+            n.append(item.strip(word))
+    return n        
+
+l = ["harry", "rohan", "shubham", "an"]
+
+print(rem(l,"an"))
+
+#8>>>>>>WRITE A PYTHON FUNCTION TO PRINT MULTIPLICATION TABLE OF A GIVEN NUMBERR.
+def table(n):
+    for i in range(1,11):
+        print(f"{n} X {i}  = {n*i}")
+table(5)       
+
+
+
+#---------------------FILE IO-----------------------------
+# reading a file
+f = open("file.txt", "r" )
+data = f.read()
+print(data)
+f.close()
+
+# writing a file
+st = "hello how are you? have a good day!!"
+
+f = open("myfile.txt", "w")
+f.write(st)
+f.close()
+
+# more method to read a file(readline())
+f = open("file.txt")
+lines = f.readlines() #lines returns the lines in a list
+print(lines)
+f.close
+
+# example of readline()
+f = open("file.txt")
+
+line1 = f.readline()
+print(line1)
+line2 = f.readline()
+print(line2)
+line3 = f.readline()
+print(line3)
+
+f.close()
+
+#printing lines using while loop
+f = open("file.txt")
+line = f.readline()
+while(line != ""):
+    print(line)
+    line = f.readline()
+f.close()    
+
+
+#with statement
+with open("file.txt") as f:
+    print(f.read())
